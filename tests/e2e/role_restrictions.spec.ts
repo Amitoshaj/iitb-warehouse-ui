@@ -1,11 +1,12 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { AUDITOR_USERNAME, AUDITOR_PASSWORD } from './credentials';
 
 test.describe('Role-Based Access Control (RBAC) Restrictions', () => {
   test('auditor has read-only access and cannot load or unload pallets', async ({ page }) => {
-    // Login as demo_auditor
+    // Login as auditor
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_auditor');
-    await page.fill('[data-testid="password-input"]', 'Auditor@12345');
+    await page.fill('[data-testid="username-input"]', AUDITOR_USERNAME);
+    await page.fill('[data-testid="password-input"]', AUDITOR_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
 
     // Auditor starts at auditor dashboard

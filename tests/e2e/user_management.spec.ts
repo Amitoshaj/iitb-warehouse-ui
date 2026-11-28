@@ -1,10 +1,16 @@
 import { test, expect } from '@playwright/test';
+import {
+  ADMIN_USERNAME,
+  ADMIN_PASSWORD,
+  AUDITOR_USERNAME,
+  TECHNICIAN_USERNAME,
+} from './credentials';
 
 test.describe('Admin User & Operator Management', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_admin');
-    await page.fill('[data-testid="password-input"]', 'Admin@12345');
+    await page.fill('[data-testid="username-input"]', ADMIN_USERNAME);
+    await page.fill('[data-testid="password-input"]', ADMIN_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
     await expect(page).toHaveURL(/.*\/warehouse/);
   });
@@ -18,9 +24,9 @@ test.describe('Admin User & Operator Management', () => {
 
     // Verify existing demo accounts are present in the table
     const tableBody = page.locator('tbody');
-    await expect(tableBody.locator('text=demo_admin').first()).toBeVisible();
-    await expect(tableBody.locator('text=demo_auditor').first()).toBeVisible();
-    await expect(tableBody.locator('text=demo_technician').first()).toBeVisible();
+    await expect(tableBody.locator(`text=${ADMIN_USERNAME}`).first()).toBeVisible();
+    await expect(tableBody.locator(`text=${AUDITOR_USERNAME}`).first()).toBeVisible();
+    await expect(tableBody.locator(`text=${TECHNICIAN_USERNAME}`).first()).toBeVisible();
 
     // Create a new operator
     const unique = Math.floor(1000 + Math.random() * 9000);

@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { TECHNICIAN_USERNAME, TECHNICIAN_PASSWORD } from './credentials';
 
 test.describe('5x5 Warehouse Spatial Grid Inspection & Sync', () => {
   test.beforeEach(async ({ page }) => {
     // Login as technician
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_technician');
-    await page.fill('[data-testid="password-input"]', 'Tech@12345');
+    await page.fill('[data-testid="username-input"]', TECHNICIAN_USERNAME);
+    await page.fill('[data-testid="password-input"]', TECHNICIAN_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
     await expect(page).toHaveURL(/.*\/warehouse/);
   });

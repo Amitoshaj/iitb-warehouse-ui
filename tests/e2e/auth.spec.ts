@@ -1,4 +1,12 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import {
+  ADMIN_USERNAME,
+  ADMIN_PASSWORD,
+  AUDITOR_USERNAME,
+  AUDITOR_PASSWORD,
+  TECHNICIAN_USERNAME,
+  TECHNICIAN_PASSWORD,
+} from './credentials';
 
 test.describe('Authentication & Role Access Flow', () => {
   test('rejects invalid credentials with an error banner', async ({ page }) => {
@@ -16,13 +24,13 @@ test.describe('Authentication & Role Access Flow', () => {
 
   test('successfully authenticates demo_admin and displays admin privileges', async ({ page }) => {
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_admin');
-    await page.fill('[data-testid="password-input"]', 'Admin@12345');
+    await page.fill('[data-testid="username-input"]', ADMIN_USERNAME);
+    await page.fill('[data-testid="password-input"]', ADMIN_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
 
     // Should redirect to /warehouse
     await expect(page).toHaveURL(/.*\/warehouse/);
-    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText('demo_admin');
+    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText(ADMIN_USERNAME);
     await expect(page.locator('[data-testid="sidebar-role-badge"]')).toContainText('Admin');
 
     // Admin should see User Management in sidebar
@@ -35,12 +43,12 @@ test.describe('Authentication & Role Access Flow', () => {
 
   test('successfully authenticates demo_technician and displays technician role', async ({ page }) => {
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_technician');
-    await page.fill('[data-testid="password-input"]', 'Tech@12345');
+    await page.fill('[data-testid="username-input"]', TECHNICIAN_USERNAME);
+    await page.fill('[data-testid="password-input"]', TECHNICIAN_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
 
     await expect(page).toHaveURL(/.*\/warehouse/);
-    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText('demo_technician');
+    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText(TECHNICIAN_USERNAME);
     await expect(page.locator('[data-testid="sidebar-role-badge"]')).toContainText('Technician');
 
     // Technician does not see user management
@@ -49,13 +57,13 @@ test.describe('Authentication & Role Access Flow', () => {
 
   test('successfully authenticates demo_auditor and redirects to auditor dashboard', async ({ page }) => {
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_auditor');
-    await page.fill('[data-testid="password-input"]', 'Auditor@12345');
+    await page.fill('[data-testid="username-input"]', AUDITOR_USERNAME);
+    await page.fill('[data-testid="password-input"]', AUDITOR_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
 
     // Auditor defaults to /auditor
     await expect(page).toHaveURL(/.*\/auditor/);
-    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText('demo_auditor');
+    await expect(page.locator('[data-testid="sidebar-username"]')).toContainText(AUDITOR_USERNAME);
     await expect(page.locator('[data-testid="sidebar-role-badge"]')).toContainText('Auditor');
   });
 });

@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { TECHNICIAN_USERNAME, TECHNICIAN_PASSWORD } from './credentials';
 
 test.describe('Transactional Pallet Loading and Unloading Lifecycle', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
-    await page.fill('[data-testid="username-input"]', 'demo_technician');
-    await page.fill('[data-testid="password-input"]', 'Tech@12345');
+    await page.fill('[data-testid="username-input"]', TECHNICIAN_USERNAME);
+    await page.fill('[data-testid="password-input"]', TECHNICIAN_PASSWORD);
     await page.click('[data-testid="login-submit-button"]');
     await expect(page).toHaveURL(/.*\/warehouse/);
   });
